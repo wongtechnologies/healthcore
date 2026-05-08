@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "Information about a patient or hospital administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["patient", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "phoneNumber": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "doctor": {
+      "title": "Doctor",
+      "description": "Medical specialist details.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "specialty": { "type": "string" },
+        "department": { "type": "string" },
+        "experience": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviews": { "type": "number" },
+        "image": { "type": "string" },
+        "status": { "type": "string", "enum": ["Available", "Busy", "Away"] },
+        "bio": { "type": "string" }
+      },
+      "required": ["name", "specialty", "department"]
+    },
+    "appointment": {
+      "title": "Appointment",
+      "description": "A scheduled visit between a patient and a doctor.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["Upcoming", "InProgress", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "doctorId", "date", "time", "status"]
+    },
+    "report": {
+      "title": "Medical Report",
+      "description": "A diagnostic report uploaded for a patient.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "title": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "type": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "size": { "type": "string" }
+      },
+      "required": ["patientId", "title", "fileUrl"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profile data."
+    },
+    "/doctors/{doctorId}": {
+      "schema": "doctor",
+      "description": "Doctor directory."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": "appointment",
+      "description": "Patient appointments."
+    },
+    "/reports/{reportId}": {
+      "schema": "report",
+      "description": "Patient medical reports."
+    }
+  }
+}
